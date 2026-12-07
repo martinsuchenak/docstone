@@ -42,4 +42,11 @@
   </div>
 </section>
 {{ end }}
+{{ with .Content }}
+<section class="home-content">
+  <div class="container docs-content-wrapper">
+    {{ . }}
+  </div>
+</section>
+{{ end }}
 {{ end }}

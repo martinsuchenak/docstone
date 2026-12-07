@@ -6,5 +6,9 @@
   {{ end }}
 
   {{ .Content }}
+
+  {{ if not .Lastmod.IsZero }}
+  <p class="docs-last-updated">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
+  {{ end }}
 </article>
 {{ end }}

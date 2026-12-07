@@ -1,0 +1,25 @@
+{{- /* /llms.txt (llmstxt.org): the site's sections and their pages, with descriptions.
+   Enable it in the site's config: an "llms" output format (text/plain, baseName "llms",
+   isPlainText) and outputs.home = ["html", "llms", …]. */ -}}
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+{{- with site.Params.llmsIntro }}
+
+{{ . }}
+{{- end }}
+{{- range site.Sections.ByWeight }}
+{{- $pages := where .RegularPagesRecursive "Params.build.render" "ne" "never" }}
+{{- if $pages }}
+
+## {{ .Title }}
+{{ range $pages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{ with site.Params.github }}
+## Optional
+
+- [Source code and issues]({{ . }}): the project's repository
+{{- end }}

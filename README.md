@@ -74,6 +74,37 @@ menus:
           url: /changelog/
 ```
 
+## Search engines and AI assistants
+
+Every page gets a canonical URL, Open Graph tags and JSON-LD: the home page describes the project as a `SoftwareApplication`, other pages as a `TechArticle` with the date they were last changed. Set any of these in `[params]`:
+
+| Param | What it does |
+|---|---|
+| `homeTitle` | The home page's `<title>`. Keep it under about 65 characters. |
+| `sidebar` | `true` shows the sidebar menu on every page but the home page. |
+| `author`, `authorURL` | The person behind the project, in JSON-LD and `<meta name="author">`. |
+| `publisher`, `publisherURL`, `publisherLogo` | The organisation that publishes it. |
+| `github`, `license`, `operatingSystem`, `applicationCategory`, `offerFree` | Facts about the software for the home page's JSON-LD. |
+| `ogImage` | The image shown when a link to the site is shared. |
+| `footerLinks` | A list of `{ name, url }` links under the copyright line, for example About and Contact. |
+
+With `enableGitInfo = true`, docs pages show "Last updated" from the last commit that changed them. With `enableRobotsTXT = true`, the theme's robots.txt points to the sitemap. The theme also has a 404 page, so hosts that fall back to the home page for unknown addresses return a real 404.
+
+**llms.txt.** The theme can build `/llms.txt` from your sections and their pages. Add to the site's config:
+
+```toml
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['HTML', 'RSS', 'llms']
+```
+
+`llmsIntro` adds a paragraph under the summary. A hand-written `static/llms.txt` takes precedence when you don't enable the output.
+
 ## Overriding Logos
 
 Copy the partial into your site and replace the SVG:

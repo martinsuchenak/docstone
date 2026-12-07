@@ -13,7 +13,10 @@
   {{/* WCAG AAA compliant fonts */}}
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <title>{{ if .IsHome }}{{ .Site.Title }} - {{ .Site.Params.description | truncate 60 }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ with .Site.Params.homeTitle }}{{ . }}{{ else }}{{ .Site.Title }} - {{ .Site.Params.description | truncate 60 }}{{ end }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+  {{/* Canonical URL, Open Graph and JSON-LD */}}
+  {{ partial "seo.html" . }}
 
   {{/* Favicon */}}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -41,9 +44,19 @@
 
   {{ partial "header.html" . }}
 
+  {{/* With params.sidebar, every page but the home page gets the sidebar menu */}}
+  {{ if and .Site.Params.sidebar (not .IsHome) }}
+  <div class="docs-layout-with-sidebar container">
+    {{ partial "sidebar.html" . }}
+    <main id="main-content" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ else }}
   <main id="main-content" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
+  {{ end }}
 
   {{ partial "footer.html" . }}
 

@@ -8,6 +8,11 @@
           &copy; {{ now.Year }} {{ .Site.Params.author | default "The authors" }}. Released under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>.
         {{ end }}
       </p>
+      {{ with .Site.Params.footerLinks }}
+      <p class="footer-links">
+        {{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}"{{ if $l.external }} rel="noopener noreferrer"{{ end }}>{{ $l.name }}</a>{{ end }}
+      </p>
+      {{ end }}
     </div>
   </div>
 </footer>

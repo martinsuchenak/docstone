@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="container docs-content-wrapper">
+  <h1>Page not found</h1>
+  <p>There is no page at this address. It may have moved, or the link may be wrong.</p>
+  <p><a href="{{ "/" | relURL }}">Go to the {{ .Site.Title }} home page</a>{{ with .Site.Menus.main }}{{ with index . 0 }} or <a href="{{ .URL }}">{{ .Name }}</a>{{ end }}{{ end }}.</p>
+</article>
+{{ end }}
